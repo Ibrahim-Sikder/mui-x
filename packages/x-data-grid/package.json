@@ -33,12 +33,12 @@
   ],
   "scripts": {
     "typescript": "tsc -p tsconfig.json",
-    "build": "pnpm build:modern && pnpm build:node && pnpm build:stable && pnpm build:types && pnpm build:copy-files ",
-    "build:modern": "node ../../scripts/build.mjs modern",
-    "build:node": "node ../../scripts/build.mjs node",
-    "build:stable": "node ../../scripts/build.mjs stable",
-    "build:copy-files": "node ../../scripts/copyFiles.mjs",
-    "build:types": "node ../../scripts/buildTypes.mjs",
+    "build": "node init && pnpm build:modern && pnpm build:node && pnpm build:stable && pnpm build:types && pnpm build:copy-files ",
+    "build:modern": "node init && node ../../scripts/build.mjs modern",
+    "build:node": "node init && node ../../scripts/build.mjs node",
+    "build:stable": "node init && node ../../scripts/build.mjs stable",
+    "build:copy-files": "node init && node ../../scripts/copyFiles.mjs",
+    "build:types": "node init && node ../../scripts/buildTypes.mjs",
     "prebuild": "rimraf build tsconfig.build.tsbuildinfo"
   },
   "repository": {
@@ -48,7 +48,7 @@
   },
   "dependencies": {
     "@babel/runtime": "^7.24.0",
-    "@mui/system": "^5.15.14",
+    "@mui/system": "^5.15.15",
     "@mui/utils": "^5.15.14",
     "clsx": "^2.1.1",
     "prop-types": "^15.8.1",
@@ -60,7 +60,7 @@
     "react-dom": "^17.0.0 || ^18.0.0"
   },
   "devDependencies": {
-    "@mui/joy": "^5.0.0-beta.24",
+    "@mui/joy": "^5.0.0-beta.36",
     "@mui/types": "^7.2.14",
     "@types/prop-types": "^15.7.12",
     "rimraf": "^5.0.5"
