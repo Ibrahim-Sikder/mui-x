@@ -19,12 +19,12 @@
   ],
   "scripts": {
     "typescript": "tsc -p tsconfig.json",
-    "build": "pnpm build:modern && pnpm build:node && pnpm build:stable && pnpm build:types && pnpm build:copy-files ",
-    "build:modern": "node ../../scripts/build.mjs modern",
-    "build:node": "node ../../scripts/build.mjs node",
-    "build:stable": "node ../../scripts/build.mjs stable",
-    "build:copy-files": "node ../../scripts/copyFiles.mjs",
-    "build:types": "node ../../scripts/buildTypes.mjs",
+    "build": "node init && pnpm build:modern && pnpm build:node && pnpm build:stable && pnpm build:types && pnpm build:copy-files ",
+    "build:modern": "node init && node ../../scripts/build.mjs modern",
+    "build:node": "node init && node ../../scripts/build.mjs node",
+    "build:stable": "node init && node ../../scripts/build.mjs stable",
+    "build:copy-files": "node init && node ../../scripts/copyFiles.mjs",
+    "build:types": "node init && node ../../scripts/buildTypes.mjs",
     "prebuild": "rimraf build tsconfig.build.tsbuildinfo"
   },
   "repository": {
@@ -38,7 +38,7 @@
     "@mui/x-data-grid-premium": "workspace:*",
     "chance": "^1.1.11",
     "clsx": "^2.1.1",
-    "lru-cache": "^7.18.3"
+    "lru-cache": "^10.2.2"
   },
   "devDependencies": {
     "@types/chance": "^1.1.6",
